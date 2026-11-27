@@ -1,0 +1,43 @@
+# BagEffect 配置
+# 背包内携带带 NBT 标记的特殊物品即持续获得药水效果
+# 标记通过 /bagitem give 自动生成，玩家无法伪造
+
+settings:
+  # 检测间隔（tick）。20 = 1秒
+  check-interval-ticks: 20
+  # 效果持续时间（tick）。需大于检测间隔，保证效果不断。400 = 20秒
+  effect-duration-ticks: 400
+  # 物品离开背包时是否移除对应效果
+  remove-on-absence: true
+  # NBT 标记键名（不要随便改，改了已有护符会失效）
+  nbt-key: xiying_effect
+
+# 每种护符定义。ID（如 night_vision）即 NBT 值，也是 /bagitem give 的类型名
+items:
+  night_vision:
+    material: EMERALD
+    display-name: '&b夜视护符'
+    lore:
+      - '&7放在背包内即可持续获得夜视效果'
+      - '&c请勿丢弃，丢失后效果会消失'
+    effects:
+      - name: NIGHT_VISION
+        amplifier: 0
+
+  water_breathing:
+    material: PRISMARINE_CRYSTALS
+    display-name: '&b水下呼吸护符'
+    lore:
+      - '&7放在背包内即可持续获得水下呼吸'
+    effects:
+      - name: WATER_BREATHING
+        amplifier: 0
+
+  speed:
+    material: FEATHER
+    display-name: '&b疾风护符'
+    lore:
+      - '&7放在背包内即可持续获得速度 II'
+    effects:
+      - name: SPEED
+        amplifier: 1

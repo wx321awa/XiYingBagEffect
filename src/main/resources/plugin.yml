@@ -1,0 +1,19 @@
+name: BagEffect
+version: '1.0.0'
+main: com.xiying.bageffect.BagEffect
+api-version: '1.20'
+author: 'xxhh.'
+softdepend:
+  - NBT-API
+description: '背包携带特殊物品即持续获得药水效果'
+
+commands:
+  bagitem:
+    description: 生成/管理背包效果护符
+    usage: /bagitem give <玩家> <效果类型> | /bagitem reload
+    permission: bagEffect.admin
+
+permissions:
+  bagEffect.admin:
+    description: 允许生成护符和重载配置
+    default: op
